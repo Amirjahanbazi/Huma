@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huma — The PayFi Network</title>
+    <style>
+                /* ===== MUSIC PLAYER ===== */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            z-index: 2000;
+            width: 260px;
+            text-align: center;
+        }
+
+        .music-player p {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .music-player audio {
+            width: 100%;
+        }
+        :root {
+            /* Colors - Deep Purple & Black Theme */
+            --bg: #030005;
+            --bg-accent: #0a0510;
+            --bg-card: rgba(20, 10, 30, 0.4);
+            
+            --text: #fafafa;
+            --text-muted: #a3a3c2;
+            
+            /* Vibrant Purple primary, accented with brighter violet/magenta */
+            --accent: #8B5CF6; 
+            --accent-light: #c4b5fd;
+            --accent-secondary: #d946ef; 
+            
+            --accent-glow: rgba(139, 92, 246, 0.25);
+            --accent-glow-strong: rgba(139, 92, 246, 0.5);
+            
+            --border: rgba(139, 92, 246, 0.15);
+            --nav-bg: rgba(3, 0, 5, 0.85);
+            
+            /* Typography */
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            
+            /* Spacing - Increased for a longer, more spacious feel */
+            --container-max: 1140px;
+            --section-padding: 160px;
+            --section-padding-mobile: 100px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- Advanced Background & Animations --- */
+        .bg-glow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            animation: floatSlow 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 {
+            top: -10%;
+            left: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: var(--accent);
+            animation-delay: -5s;
+        }
+
+        .orb-2 {
+            bottom: -20%;
+            right: -20%;
+            width: 70vw;
+            height: 70vw;
+            background: var(--accent-secondary);
+        }
+
+        .orb-3 {
+            top: 40%;
+            left: 30%;
+            width: 40vw;
+            height: 40vw;
+            background: var(--accent);
+            opacity: 0.08;
+            animation-duration: 25s;
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate(50px, 80px) rotate(5deg) scale(1.05); }
+            100% { transform: translate(-30px, -50px) rotate(-5deg) scale(0.95); }
+        }
+
+        .hero-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+
+        .hero-lines path {
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+            animation: drawLines 4s ease-out forwards, pulseLines 8s ease-in-out infinite alternate 4s;
+        }
+
+        @keyframes drawLines {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes pulseLines {
+            0% { stroke-opacity: 0.3; }
+            100% { stroke-opacity: 0.7; }
+        }
+
+        /* --- Layout & Typography --- */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        section {
+            padding: var(--section-padding) 0;
+            position: relative;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--text) 30%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .text-animated-gradient {
+            background: linear-gradient(-45deg, #ffffff, var(--accent-light), var(--accent-secondary), #ffffff);
+            background-size: 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerText 10s linear infinite;
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            backdrop-filter: blur(16px) saturate(180%);
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 22px;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: var(--text);
+            position: relative;
+        }
+
+        .logo svg {
+            color: var(--accent);
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            background: rgba(255,255,255,0.02);
+            padding: 8px 24px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-light);
+        }
+
+        /* --- Buttons --- */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 48px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            border: 1px solid var(--accent);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--accent-glow-strong);
+            border-color: var(--accent-light);
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding-top: 240px;
+            padding-bottom: 200px;
+            text-align: center;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: clamp(56px, 9vw, 96px);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: clamp(20px, 3vw, 24px);
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* --- Sections General --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            margin-bottom: 24px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        /* --- Problem/Solution --- */
+        .problem-solution-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .split-content h3 {
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        .split-content p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .highlight-box {
+            padding: 32px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(217, 70, 239, 0.05));
+            border: 1px solid var(--border);
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--accent-light);
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* --- Features Grid --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 48px 40px;
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            backdrop-filter: blur(20px);
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(139, 92, 246, 0.15), transparent 40%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: var(--accent-light);
+            box-shadow: 0 20px 40px -20px var(--accent-glow-strong);
+        }
+
+        .feature-card:hover::after {
+            opacity: 1;
+        }
+
+        .card-icon-wrapper {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(217, 70, 239, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            color: var(--accent-light);
+            border: 1px solid var(--border);
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* --- How it Works (Timeline) --- */
+        .timeline {
+            max-width: 900px;
+            margin: 60px auto 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .timeline-step {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 64px;
+            z-index: 1;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transition: all 0.4s ease;
+        }
+
+        .timeline-step:hover .timeline-marker {
+            background: var(--accent);
+            color: var(--bg);
+            transform: scale(1.1);
+        }
+
+        .timeline-content h4 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* --- Use Cases Section --- */
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .use-case-card {
+            background: linear-gradient(160deg, var(--bg-card) 0%, rgba(10,5,16,0.6) 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 56px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .use-case-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .use-case-card:hover::before {
+            opacity: 0.4;
+        }
+
+        .use-case-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .use-case-list {
+            list-style: none;
+            margin-top: 32px;
+        }
+
+        .use-case-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .use-case-list li svg {
+            color: var(--accent);
+        }
+
+        /* --- Traction (Stats) --- */
+        .traction-section {
+            background: linear-gradient(to bottom, var(--bg) 0%, var(--bg-accent) 50%, var(--bg) 100%);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 64px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 64px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--accent-light);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- CTA --- */
+        .cta-box {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(217, 70, 239, 0.05));
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 100px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box h2 {
+            font-size: 48px;
+            margin-bottom: 32px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 0 40px;
+            background: var(--bg-accent);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 64px;
+        }
+
+        .footer-col h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--text);
+        }
+
+        .footer-links-v {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-links-v a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links-v a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: rgba(163, 163, 194, 0.5);
+        }
+
+        /* --- Scroll Reveals & Animations --- */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger delays handled in JS/inline styles */
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            :root { --section-padding: 120px; }
+            .hero h1 { font-size: 72px; }
+            .problem-solution-split { grid-template-columns: 1fr; gap: 40px; }
+            .use-cases-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Prevents the snow from blocking mouse clicks */
+            z-index: -1;           /* Places snow behind your content */
+        }
+
+        @media (max-width: 768px) {
+            :root { --section-padding: var(--section-padding-mobile); }
+            .hero { padding-top: 180px; min-height: auto; }
+            .hero h1 { font-size: 48px; }
+            .btn-group { flex-direction: column; width: 100%; }
+            .btn { width: 100%; justify-content: center; }
+            .stats-container { flex-direction: column; gap: 48px; }
+            .stat-value { font-size: 56px; }
+            .timeline::before { left: 19px; }
+            .timeline-marker { width: 40px; height: 40px; font-size: 14px; }
+            .timeline-step { padding-left: 60px; }
+            .footer-top { flex-direction: column; }
+            .cta-box { padding: 60px 24px; }
+            .cta-box h2 { font-size: 36px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal-up { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="snowCanvas"></canvas>
+
+    <div class="bg-glow-container">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+    </div>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <img src="https://res.cloudinary.com/dgvnuwspr/image/upload/v1731691655/e6jtp5yf2cslo4rnnkm3.png" alt="Description of image" style="width: 50px; border-radius: 12px;">
+                HUMA
+            </a>
+            <div class="nav-links">
+                <a href="#features">Platform</a>
+                <a href="#use-cases">Solutions</a>
+                <a href="#traction">Network</a>
+            </div>
+            <a href="https://app.huma.finance/" class="btn btn-secondary" style="padding: 10px 20px; font-size: 14px;">Launch App</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero container">
+            <div class="hero-lines">
+                <svg width="100%" height="100%" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+                    <path d="M-100,300 C200,100 400,500 700,300 S1000,100 1300,300" stroke="rgba(139, 92, 246, 0.3)" stroke-width="1.5" fill="none"/>
+                    <path d="M-100,350 C200,150 400,550 700,350 S1000,150 1300,350" stroke="rgba(217, 70, 239, 0.2)" stroke-width="1.5" fill="none"/>
+                    <path d="M-100,250 C200,50 400,450 700,250 S1000,50 1300,250" stroke="rgba(139, 92, 246, 0.15)" stroke-width="1" fill="none"/>
+                </svg>
+            </div>
+            <h1 class="reveal-up">The <span class="text-animated-gradient">PayFi</span> Network.</h1>
+            <p class="reveal-up" style="transition-delay: 0.2s;">Huma is the settlement and financing layer for the real-world economy. We bring instant liquidity to global payment flows.</p>
+            <div class="btn-group reveal-up" style="transition-delay: 0.4s;">
+                <a href="https://huma.finance/" class="btn btn-primary">
+                    Explore Protocol
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="https://docs.huma.finance/" class="btn btn-secondary">Read Documentation</a>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="section-header reveal-up">
+                <h4 style="color: var(--accent); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px;">The Challenge</h4>
+                <h2>Global payments are stuck in the past.</h2>
+            </div>
+            <div class="problem-solution-split">
+                <div class="split-content reveal-up" style="transition-delay: 0.2s;">
+                    <h3>The Liquidity Trap</h3>
+                    <p>Businesses wait days for cross-border settlement. This inefficiency traps trillions of dollars in transit annually, stifling growth and creating massive capital drag.</p>
+                    <ul style="list-style: none; color: var(--text-muted); gap: 12px; display: flex; flex-direction: column;">
+                        <li style="display: flex; align-items: center; gap: 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg> T+2 to T+5 Settlement Cycles</li>
+                        <li style="display: flex; align-items: center; gap: 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg> Opaque intermediary fees</li>
+                        <li style="display: flex; align-items: center; gap: 12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg> Fragmented liquidity silos</li>
+                    </ul>
+                </div>
+                <div class="reveal-up" style="transition-delay: 0.4s;">
+                     <div class="highlight-box">
+                        Huma solves this by bridging real-world receivables with on-chain liquidity, enabling instant settlement and programmable financing for any payment flow.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="container">
+            <div class="section-header reveal-up">
+                <h2>The PayFi Infrastructure</h2>
+                <p>A unified protocol for connecting real-world payment assets with decentralized finance.</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="feature-card reveal-up" style="transition-delay: 0.1s;">
+                    <div class="card-icon-wrapper">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <h3>Instant Settlement (T+0)</h3>
+                    <p>Move capital at the speed of the internet. Huma enables atomic, on-chain settlement, eliminating multi-day waiting periods and counterparty risk.</p>
+                </div>
+                <div class="feature-card reveal-up" style="transition-delay: 0.2s;">
+                    <div class="card-icon-wrapper">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <h3>Real-World Assets (RWA)</h3>
+                    <p>Tokenize and finance diversified payment receivables. Bridge stable, real-world yields directly into the DeFi ecosystem.</p>
+                </div>
+                <div class="feature-card reveal-up" style="transition-delay: 0.3s;">
+                    <div class="card-icon-wrapper">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Programmable Trust</h3>
+                    <p>Leverage smart contracts for automated compliance, transparent auditing, and self-executing financing agreements.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="padding-top: 80px;">
+             <div class="section-header reveal-up">
+                <h2>How It Works</h2>
+            </div>
+            <div class="timeline reveal-up" style="transition-delay: 0.2s;">
+                <div class="timeline-step">
+                    <div class="timeline-marker">01</div>
+                    <div class="timeline-content">
+                        <h4>Origination & Verification</h4>
+                        <p>A payment event occurs in the real world. The resulting receivable data is cryptographically verified and tokenized on-chain.</p>
+                    </div>
+                </div>
+                <div class="timeline-step">
+                    <div class="timeline-marker">02</div>
+                    <div class="timeline-content">
+                        <h4>Instant Financing</h4>
+                        <p>Liquidity providers on the Huma protocol automatically supply capital against the verified asset, providing instant liquidity to the originator.</p>
+                    </div>
+                </div>
+                <div class="timeline-step" style="margin-bottom: 0;">
+                    <div class="timeline-marker">03</div>
+                    <div class="timeline-content">
+                        <h4>On-Chain Settlement</h4>
+                        <p>When the real-world payment clears, funds are automatically routed back through the protocol to settle the on-chain financing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="use-cases" class="container">
+            <div class="section-header reveal-up">
+                <h2>Solutions for the Ecosystem</h2>
+                <p>Huma aligns incentives for payment networks and liquidity providers.</p>
+            </div>
+            <div class="use-cases-grid">
+                <div class="use-case-card reveal-up" style="transition-delay: 0.1s;">
+                    <h3>For Payment Platforms</h3>
+                    <p>Offer your customers instant payouts and working capital without tying up your own balance sheet.</p>
+                    <ul class="use-case-list">
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Enable T+0 settlement for merchants.</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlock new revenue streams via financing.</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Reduce operational overhead.</li>
+                    </ul>
+                </div>
+                <div class="use-case-card reveal-up" style="transition-delay: 0.3s;">
+                    <h3>For DeFi Investors</h3>
+                    <p>Access sustainable, uncorrelated yields derived from productive real-world economic activity.</p>
+                    <ul class="use-case-list">
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Diversified, short-duration assets.</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Transparent on-chain performance tracking.</li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Institutional-grade risk management.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="traction" class="traction-section">
+            <div class="container reveal-up">
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-value" data-target="850">$<span class="counter">0</span>M+</span>
+                        <span class="stat-label">Transaction Volume</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" data-target="420">$<span class="counter">0</span>M+</span>
+                        <span class="stat-label">Credit Originated</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" data-target="99.9"><span class="counter">0</span>%</span>
+                        <span class="stat-label">Repayment Rate</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="cta-box reveal-up">
+                <h2>Build the future of PayFi.</h2>
+                <p style="max-width: 600px; margin: 0 auto 40px; color: var(--text-muted); font-size: 18px;">
+                    Join the network bringing trillions in real-world payments on-chain.
+                </p>
+                <div class="btn-group" style="margin-top: 0;">
+                    <a href="https://app.huma.finance/" class="btn btn-primary">Start Building</a>
+                    <a href="https://discord.com/invite/humafinance" class="btn btn-secondary">Join Discord</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col" style="max-width: 300px;">
+                    <a href="#" class="logo" style="font-size: 20px; margin-bottom: 24px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        HUMA
+                    </a>
+                    <p style="color: var(--text-muted); font-size: 14px;">The on-chain liquidity layer for real-world payment financing.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Protocol</h5>
+                    <div class="footer-links-v">
+                        <a href="https://docs.huma.finance/">Docs</a>
+                        <a href="https://www.halborn.com/audits/huma-finance/solana-programs-060022">Audit</a>
+
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5>Product</h5>
+                    <div class="footer-links-v">
+                        <a href="https://app.huma.finance/">Huma 2.0</a>
+                        <a href="https://institutional.huma.finance/">Huma Institutional</a>
+
+                    </div>
+                </div>
+                 <div class="footer-col">
+                    <h5>Social</h5>
+                    <div class="footer-links-v">
+                        <a href="https://x.com/humafinance">X (Twitter)</a>
+                        <a href="https://discord.com/invite/humafinance">Discord</a>
+                        <a href="https://www.youtube.com/@humafinance">YouTube</a>
+                        <a href="https://www.linkedin.com/company/huma-finance">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2025 Huma Finance. All rights reserved.</p>
+                <div style="display: flex; gap: 24px;">
+                    <a href="https://huma.finance/termsOfUse" class="copyright" style="text-decoration: none;">Terms</a>
+                    <a href="https://huma.finance/privacyPolicy" class="copyright" style="text-decoration: none;">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Advanced Scroll Reveal ---
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Trigger counters if traction section
+                    if (entry.target.closest('.traction-section')) {
+                        startCounters();
+                    }
+                    // Stop observing once revealed for performance
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+        // --- Counter Animation ---
+        let countersStarted = false;
+        function startCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+            
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const targetStr = counter.parentElement.getAttribute('data-target');
+                const target = parseFloat(targetStr);
+                let count = 0;
+                // Slower, smoother count up
+                const duration = 2500; 
+                const startTime = performance.now();
+
+                const updateCounter = (currentTime) => {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Easing function for smooth deceleration
+                    const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                    
+                    let currentVal = count + (target - count) * easeOutQuart;
+                    
+                    if (targetStr.includes('.')) {
+                        counter.innerText = currentVal.toFixed(1);
+                    } else {
+                        counter.innerText = Math.floor(currentVal);
+                    }
+
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = targetStr; // Ensure final value is exact
+                    }
+                };
+                requestAnimationFrame(updateCounter);
+            });
+        }
+
+        // --- Mouse move effect for Feature Cards ---
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / card.clientWidth) * 100;
+                const y = ((e.clientY - rect.top) / card.clientHeight) * 100;
+                card.style.setProperty('--mouse-x', `${x}%`);
+                card.style.setProperty('--mouse-y', `${y}%`);
+            });
+        });
+
+        // --- Navbar transition on scroll ---
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(3, 0, 5, 0.95)';
+                nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.background = 'var(--nav-bg)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, snowflakes = [];
+
+        function init() {
+            resize();
+            createSnowflakes();
+            animate();
+        }
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+
+        window.addEventListener('resize', resize);
+
+        class Snowflake {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height * -1;
+                this.size = Math.random() * 3 + 1;
+                this.speed = Math.random() * 1 + 0.5;
+                this.velY = this.speed;
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.angle = Math.random() * Math.PI * 2;
+            }
+            update() {
+                this.angle += 0.01;
+                this.x += Math.cos(this.angle) * 0.5;
+                this.y += this.velY;
+                if (this.y > height) { this.reset(); this.y = -10; }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function createSnowflakes() {
+            for (let i = 0; i < 150; i++) { snowflakes.push(new Snowflake()); }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            snowflakes.forEach(flake => { flake.update(); flake.draw(); });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+    </script>
+        <div class="music-player glass">
+        <p>Play Me</p>
+        <audio controls loop>
+            <source src="huma.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+</body>
+</html>
